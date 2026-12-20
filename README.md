@@ -1,6 +1,7 @@
 # LogStream 50K — Zero-Jank Virtualized Terminal
 
 **Script Wars 2026 · Task #04**  
+**Live Demo:** https://scriptwars-2026-logstream-50k-ecru.vercel.app  
 Pure Vanilla HTML5, CSS3, and ES6+ JavaScript — zero frameworks, zero virtualizer or chart libraries, zero external dependencies.
 
 ## Screenshots & Demo Video
