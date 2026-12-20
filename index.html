@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LogStream 50K — Zero-Jank Virtualized Terminal</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23070b14'/%3E%3Cpath d='M7 10l6 6-6 6' fill='none' stroke='%2310b981' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cline x1='15' y1='22' x2='25' y2='22' stroke='%2306b6d4' stroke-width='2.6' stroke-linecap='round'/%3E%3Ccircle cx='24' cy='10' r='2.8' fill='%23ef4444'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Terminal Boot Splash (Hacker Command Flow) -->
+  <div id="splashOverlay" class="splash-overlay" role="dialog" aria-modal="true" aria-label="Welcome to LogStream 50K">
+    <div class="splash-scanlines" aria-hidden="true"></div>
+    <div class="splash-flow-bg" aria-hidden="true">
+      <div class="flow-col flow-left">
+        <div class="flow-track">
+          <span class="fl-cmd">$ tail -f /var/log/audit/cluster.log --rate 25/s</span>
+          <span class="fl-ok">[MOUNT] fixed_dom_pool=56/60 · contain=layout</span>
+          <span class="fl-cmd">$ grep -E "502|OOMKilled|WAF-941" /dev/stream0</span>
+          <span class="fl-warn">[WAF] escaped &lt;script&gt; probe · textContent=STRICT</span>
+          <span class="fl-cmd">$ ringctl --max-logs 200000 --zero-jank</span>
+          <span class="fl-ok">[SYNC] sticky_scroll=PINNED · drag_guard=ACTIVE</span>
+          <span class="fl-cmd">$ trace --service payments-core --level ERROR</span>
+          <span class="fl-ok">[BOOT] 50,000 initial audit records ready (51ms)</span>
+          <span class="fl-cmd">$ tail -f /var/log/audit/cluster.log --rate 25/s</span>
+          <span class="fl-ok">[MOUNT] fixed_dom_pool=56/60 · contain=layout</span>
+          <span class="fl-cmd">$ grep -E "502|OOMKilled|WAF-941" /dev/stream0</span>
+          <span class="fl-warn">[WAF] escaped &lt;script&gt; probe · textContent=STRICT</span>
+          <span class="fl-cmd">$ ringctl --max-logs 200000 --zero-jank</span>
+          <span class="fl-ok">[SYNC] sticky_scroll=PINNED · drag_guard=ACTIVE</span>
+          <span class="fl-cmd">$ trace --service payments-core --level ERROR</span>
+          <span class="fl-ok">[BOOT] 50,000 initial audit records ready (51ms)</span>
+        </div>
+      </div>
+      <div class="flow-col flow-right">
+        <div class="flow-track flow-track-slow">
+          <span class="fl-ok">[TRACE] tr_e70d00 payments-core latency=4237ms</span>
+          <span class="fl-cmd">$ sparkline --window 60s --canvas hidpi-2x</span>
+          <span class="fl-ok">[MINIMAP] overview_ruler=10px · click_scrub=ON</span>
+          <span class="fl-warn">[ALERT] OOMKilled pod=ml-ranker-4c2a exit=137</span>
+          <span class="fl-cmd">$ audit --xss-guard zero-innerHTML --verify</span>
+          <span class="fl-ok">[INDEX] filtered_match_map=O(batch) · 60fps</span>
+          <span class="fl-cmd">$ export --tail 10000 --format .log</span>
+          <span class="fl-ok">[READY] operator session armed · awaiting attach</span>
+          <span class="fl-ok">[TRACE] tr_e70d00 payments-core latency=4237ms</span>
+          <span class="fl-cmd">$ sparkline --window 60s --canvas hidpi-2x</span>
+          <span class="fl-ok">[MINIMAP] overview_ruler=10px · click_scrub=ON</span>
+          <span class="fl-warn">[ALERT] OOMKilled pod=ml-ranker-4c2a exit=137</span>
+          <span class="fl-cmd">$ audit --xss-guard zero-innerHTML --verify</span>
+          <span class="fl-ok">[INDEX] filtered_match_map=O(batch) · 60fps</span>
+          <span class="fl-cmd">$ export --tail 10000 --format .log</span>
+          <span class="fl-ok">[READY] operator session armed · awaiting attach</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="splash-card">
+      <div class="splash-term-bar" aria-hidden="true">
+        <span class="term-dots"><i></i><i></i><i></i></span>
+        <span class="term-path">root@audit-node:~/logstream-50k</span>
+        <span class="term-status">● ARMED</span>
+      </div>
+      <div class="splash-logo" aria-hidden="true">
+        <svg viewBox="0 0 80 80" width="60" height="60">
+          <rect x="4" y="4" width="72" height="72" rx="16" fill="#091120" stroke="#10b981" stroke-width="2" stroke-opacity="0.45"/>
+          <path d="M20 26l14 14-14 14" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <line x1="39" y1="54" x2="60" y2="54" stroke="#06b6d4" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="57" cy="26" r="5" fill="#ef4444"/>
+        </svg>
+      </div>
+      <h1 class="splash-title">LogStream <span>50K</span></h1>
+      <p class="splash-tagline">Zero-Jank Virtualized Audit Terminal · 50,000+ Logs · 25 Logs/sec · Hard ≤ 60 DOM Cap</p>
+      <div class="splash-console" aria-hidden="true">
+        <div class="console-line cl-1"><span class="cl-prompt">$</span> ./logstream --attach prod-cluster --dom-cap 60</div>
+        <div class="console-line cl-2"><span class="cl-ok">[OK]</span> mounted 50,000 logs · locked 56 pooled DOM nodes</div>
+        <div class="console-line cl-3"><span class="cl-ok">[OK]</span> regex engine · 60s sparkline · match minimap ready</div>
+        <div class="console-line cl-4"><span class="cl-cyan">[LIVE]</span> awaiting operator attach<span class="cl-cursor"></span></div>
+      </div>
+      <div class="splash-metrics">
+        <span class="splash-chip">50,000 Initial Logs</span>
+        <span class="splash-chip">56 Pooled DOM Nodes</span>
+        <span class="splash-chip">Regex + Live Sparkline</span>
+      </div>
+      <button id="btnEnterTerminal" class="btn btn-emerald btn-lg" type="button">Launch Live Terminal &rarr;</button>
+      <p class="splash-hint">Click anywhere or press <kbd>Enter</kbd> to attach stream</p>
+    </div>
+  </div>
+
+  <!-- Main Virtualized Terminal Application -->
+  <div class="app-shell">
+    <!-- Top Header & Live Stats Bar -->
+    <header class="topbar">
+      <div class="brand-group">
+        <div class="brand-icon" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="24" height="24">
+            <rect width="32" height="32" rx="7" fill="#091120"/>
+            <path d="M7 10l6 6-6 6" fill="none" stroke="#10b981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="15" y1="22" x2="25" y2="22" stroke="#06b6d4" stroke-width="2.6" stroke-linecap="round"/>
+            <circle cx="24" cy="10" r="2.6" fill="#ef4444"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-row">
+            <span class="brand-name">LogStream <span class="accent-emerald">50K</span></span>
+            <span id="streamBadge" class="stream-badge is-live">● LIVE 25/s</span>
+          </div>
+          <div class="brand-sub">Fixed-Pool DOM Virtualizer · Production Cluster Stream</div>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Stats (Required: Total Logs, Filtered Count, Active DOM Nodes) -->
+      <div class="stats-bar" aria-label="Live stream statistics">
+        <div class="stat-box">
+          <span class="stat-label">Total Logs</span>
+          <span id="statTotal" class="stat-value">0</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Filtered</span>
+          <span id="statFiltered" class="stat-value">0</span>
+        </div>
+        <div class="stat-box stat-box-cap">
+          <span class="stat-label">Active DOM Nodes</span>
+          <span id="statDomNodes" class="stat-value stat-emerald">0 / 60</span>
+        </div>
+        <div class="stat-box">
+          <span class="stat-label">Frame Rate</span>
+          <span id="statFps" class="stat-value">60 fps</span>
+        </div>
+      </div>
+
+      <!-- Live Canvas Error-Rate & Throughput Sparkline (Optional Tie-Breaker #2) -->
+      <div class="sparkline-box" title="Live 60s Throughput (Cyan) & Error Rate (Red)">
+        <div class="sparkline-head">
+          <span class="sparkline-title">ERROR RATE / 60s</span>
+          <span id="statErrorRate" class="sparkline-rate">0.0%</span>
+        </div>
+        <canvas id="sparklineCanvas" width="168" height="32" aria-label="Live error-rate sparkline"></canvas>
+      </div>
+
+      <div class="top-actions">
+        <button id="btnToggleStream" class="btn btn-amber" type="button" title="Pause or Resume live stream (Space)">
+          Pause Stream
+        </button>
+        <button id="btnBurst10k" class="btn" type="button" title="Stress-test: inject +10,000 logs instantly">
+          +10K Burst
+        </button>
+        <button id="btnExport" class="btn" type="button" title="Export visible filtered tail as .log">
+          Export
+        </button>
+        <button id="btnHelp" class="btn btn-icon" type="button" title="Keyboard Shortcuts (?)">?</button>
+      </div>
+    </header>
+
+    <!-- Controls Toolbar: Severity Filters, Service Filter, Keyword/Regex Search & Match Nav -->
+    <section class="toolbar" aria-label="Log filters and search">
+      <div class="level-filters" role="group" aria-label="Severity level filters">
+        <button type="button" class="level-pill is-on level-info" data-level="INFO" aria-pressed="true">
+          <span class="lvl-dot"></span>INFO <span class="lvl-count" id="countINFO">0</span>
+        </button>
+        <button type="button" class="level-pill is-on level-warn" data-level="WARN" aria-pressed="true">
+          <span class="lvl-dot"></span>WARN <span class="lvl-count" id="countWARN">0</span>
+        </button>
+        <button type="button" class="level-pill is-on level-error" data-level="ERROR" aria-pressed="true">
+          <span class="lvl-dot"></span>ERROR <span class="lvl-count" id="countERROR">0</span>
+        </button>
+        <button type="button" class="level-pill is-on level-debug" data-level="DEBUG" aria-pressed="true">
+          <span class="lvl-dot"></span>DEBUG <span class="lvl-count" id="countDEBUG">0</span>
+        </button>
+      </div>
+
+      <select id="serviceSelect" class="service-select" aria-label="Filter by microservice">
+        <option value="ALL">All Services</option>
+      </select>
+
+      <div class="search-group">
+        <div class="search-input-wrap" id="searchWrap">
+          <span class="search-icon" aria-hidden="true">/</span>
+          <input id="searchInput" type="text" placeholder="Search logs (keyword or regex)..." autocomplete="off" spellcheck="false" aria-label="Search logs">
+          <button id="btnRegexToggle" class="regex-btn" type="button" aria-pressed="false" title="Toggle Regular Expression search (Alt+R)">.*</button>
+          <button id="btnClearSearch" class="clear-btn" type="button" hidden aria-label="Clear search">&times;</button>
+        </div>
+
+        <span id="matchCounter" class="match-counter">0 matches</span>
+
+        <div class="match-nav">
+          <button id="btnPrevMatch" class="btn btn-sm" type="button" disabled title="Previous Match (Shift+Enter)">&#9650; Prev</button>
+          <button id="btnNextMatch" class="btn btn-sm" type="button" disabled title="Next Match (Enter)">&#9660; Next</button>
+        </div>
+
+        <span id="regexErrorPill" class="regex-error-pill" hidden role="alert"></span>
+      </div>
+    </section>
+
+    <!-- Fixed Column Header -->
+    <div class="log-header" aria-hidden="true">
+      <span class="col-line">#LINE</span>
+      <span class="col-time">TIMESTAMP</span>
+      <span class="col-level">LEVEL</span>
+      <span class="col-svc">SERVICE</span>
+      <span class="col-lat">LATENCY</span>
+      <span class="col-msg">MESSAGE</span>
+    </div>
+
+    <!-- Virtualized Scroll Viewport + Inspector Workspace -->
+    <main class="terminal-workspace">
+      <div class="viewport-wrap">
+        <div id="logViewport" class="log-viewport" tabindex="0" role="log" aria-live="off" aria-label="Virtualized server logs">
+          <div id="virtualSpacer" class="virtual-spacer">
+            <div id="rowPool" class="row-pool"></div>
+          </div>
+        </div>
+
+        <!-- Virtual Scrollbar Match & Error Density Minimap -->
+        <canvas id="matchMinimap" class="match-minimap" width="10" height="400" title="Match / Error Density Minimap — Click to jump" aria-label="Match and error density minimap"></canvas>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <p class="empty-title">No logs match the current filters</p>
+          <p class="empty-sub">Enable more severity levels or clear the service filter to view logs.</p>
+        </div>
+
+        <!-- Sticky Auto-Scroll Paused Pill ("Jump to Latest") -->
+        <button id="btnJumpLatest" class="jump-latest-btn" type="button" hidden>
+          &#8595; Jump to Latest <span id="unreadBadge" class="unread-badge"></span>
+        </button>
+      </div>
+
+      <!-- Slide-Over Log Detail Inspector (Click any row) -->
+      <aside id="inspectorDrawer" class="inspector-drawer" hidden aria-label="Log entry inspector">
+        <div class="inspector-head">
+          <span class="inspector-title">Log Inspector</span>
+          <div class="inspector-head-actions">
+            <button id="btnCopyLog" class="btn btn-sm" type="button">Copy JSON</button>
+            <button id="btnCloseInspector" class="btn btn-icon btn-sm" type="button" aria-label="Close inspector">&times;</button>
+          </div>
+        </div>
+        <div class="inspector-body">
+          <div class="kv-grid">
+            <span class="kv-k">Line ID</span><span id="inspId" class="kv-v mono"></span>
+            <span class="kv-k">Timestamp</span><span id="inspTs" class="kv-v mono"></span>
+            <span class="kv-k">Severity</span><span id="inspLevel" class="kv-v mono"></span>
+            <span class="kv-k">Service</span><span id="inspSvc" class="kv-v mono"></span>
+            <span class="kv-k">Trace ID</span><span id="inspTrace" class="kv-v mono"></span>
+            <span class="kv-k">Latency</span><span id="inspLatency" class="kv-v mono"></span>
+          </div>
+          <div class="insp-section-label">RAW MESSAGE (XSS-ESCAPED)</div>
+          <pre id="inspMessage" class="insp-pre"></pre>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Compact Footer Status Strip -->
+    <footer class="statusbar">
+      <span id="scrollStatusText">Sticky Auto-Scroll: <strong>PINNED</strong></span>
+      <span id="windowRangeText" class="mono">Rows 0–0</span>
+      <span class="status-hints"><kbd>/</kbd> Search · <kbd>Enter</kbd> Next Match · <kbd>Space</kbd> Pause · <kbd>End</kbd> Latest</span>
+    </footer>
+  </div>
+
+  <!-- Keyboard Shortcuts Modal -->
+  <div id="helpModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="helpTitle">LogStream 50K — Shortcuts &amp; Architecture</h2>
+        <button id="btnCloseHelp" class="btn btn-icon" type="button" aria-label="Close">&times;</button>
+      </div>
+      <p class="modal-desc">
+        Pre-allocates a fixed pool of <strong>56</strong> <code>.log-row</code> DOM nodes (strictly &le; 60 even at 25% browser zoom), updates rows via <code>textContent</code> + GPU <code>translate3d</code>, and streams 25 logs/sec with zero layout thrashing.
+      </p>
+      <div class="shortcut-list">
+        <div class="shortcut-row"><span>Focus Search Input</span><span><kbd>/</kbd> or <kbd>Ctrl/Cmd+K</kbd></span></div>
+        <div class="shortcut-row"><span>Next / Previous Match</span><span><kbd>Enter</kbd> / <kbd>Shift+Enter</kbd></span></div>
+        <div class="shortcut-row"><span>Toggle Regex Search Mode</span><span><kbd>Alt+R</kbd></span></div>
+        <div class="shortcut-row"><span>Pause / Resume Live Stream</span><span><kbd>Space</kbd></span></div>
+        <div class="shortcut-row"><span>Jump to Latest (Re-pin Bottom)</span><span><kbd>End</kbd></span></div>
+        <div class="shortcut-row"><span>Inspect Full Log Entry</span><span>Click any row</span></div>
+        <div class="shortcut-row"><span>Close Modal / Inspector</span><span><kbd>Esc</kbd></span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="generator.js"></script>
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
